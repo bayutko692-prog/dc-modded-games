@@ -108,8 +108,8 @@ async function loadCatalog() {
 }
 
 function updateMeta() {
-  const games = state.items.filter((i) => i.category !== "app").length;
-  if (el.statCount) el.statCount.textContent = String(games).padStart(2, "0");
+  const total = state.items.length;
+  if (el.statCount) el.statCount.textContent = String(total).padStart(2, "0");
   if (el.lastUpdated) {
     el.lastUpdated.textContent = state.updated ? `Catalog updated: ${formatDate(state.updated)}` : "";
   }
