@@ -34,6 +34,7 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="#catalog">Catalog</a>
       <a href="#about">About</a>
+      <a href="#request">Request</a>
     </nav>
   </header>
 
@@ -145,6 +146,48 @@
       </div>
     </section>
 
+    <!-- ============ REQUEST CHAT ============ -->
+    <section class="chat-section" id="request">
+      <header class="catalog-head">
+        <h2>REQUEST A <span class="gradient-text">CUSTOM MOD</span></h2>
+        <p>Paid custom mods &amp; cheats &mdash; message us directly. Read the notice inside the chat before sending.</p>
+      </header>
+
+      <div class="chat-card">
+        <div class="chat-top">
+          <div class="chat-status">
+            <span class="chat-dot" id="chatDot"></span>
+            <span id="chatStatus">Connecting to live chat&hellip;</span>
+          </div>
+          <span class="chat-id" id="chatId">Your ID: &hellip;</span>
+        </div>
+
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <div class="chat-msg notice">
+            <strong>REQUEST A CUSTOM MOD &mdash; OFFICIAL NOTICE</strong>
+            <p>Want a mod or cheat added to a game or app? You can request it here. Custom modding is a <b>paid service</b> &mdash; the price depends on the game or app and the scope of the changes you want.</p>
+            <p><b>Rules &amp; scope:</b></p>
+            <p>1. We only accept <b>authorized targets</b>. We do not take unauthorized modding requests. If the target is already modded by other creators, our build will always be our own different work &mdash; never a copy of theirs.</p>
+            <p>2. <b>No malware, spyware, stealers, or hidden payloads &mdash; ever.</b> The final feature set depends on the target once it is confirmed as authorized.</p>
+            <p>3. Include the <b>game/app name, version, and exact features</b> you want (e.g. invisible, speedhack, unlimited ammo, no ban).</p>
+            <p>4. Availability and pricing are confirmed by our team in this chat before any work starts.</p>
+            <p>5. Our reply will appear <b>right here in this conversation</b>. Keep this page open to receive it.</p>
+            <p>Send your first message below to begin.</p>
+          </div>
+        </div>
+
+        <form class="chat-composer" id="chatForm" autocomplete="off">
+          <textarea id="chatInput" rows="2" maxlength="700" placeholder="Type your request... include the game/app name, version, and the features you want." aria-label="Your message"></textarea>
+          <button class="btn btn-primary chat-send" id="chatSend" type="submit">Send</button>
+        </form>
+
+        <div class="chat-foot">
+          <span class="chat-hint" id="chatHint">Messages go straight to our Telegram inbox.</span>
+          <span id="chatCount">0 / 700</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -180,5 +223,6 @@
   </div>
 
   <script src="js/app.js" defer></script>
+  <script src="js/chat.js" defer></script>
 </body>
 </html>
