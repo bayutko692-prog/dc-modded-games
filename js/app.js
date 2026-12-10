@@ -334,58 +334,93 @@ el.retry?.addEventListener("click", loadCatalog);
 
   const ctx = canvas.getContext("2d");
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const smallScreen = window.matchMedia("(max-width: 920px)");
+  const touchDevice = window.matchMedia("(hover: none)").matches || navigator.maxTouchPoints > 0;
+  const lowPower = () => smallScreen.matches || touchDevice;
+
   let stars = [];
   let width = 0;
   let height = 0;
+  let paused = false;
+  let scrollTimer = 0;
+  let lastPaint = 0;
+  const frameInterval = 1000 / 30;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, lowPower() ? 1.25 : 1.75);
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     spawn();
+    if (prefersReduced) drawStatic();
   }
 
   function spawn() {
-    const count = Math.min(110, Math.floor((width * height) / 16000));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.5 + 0.3,
-      speed: Math.random() * 0.18 + 0.04,
-      drift: (Math.random() - 0.5) * 0.08,
-      alpha: Math.random() * 0.5 + 0.12,
-      hue: Math.random() > 0.62 ? 280 : 265
-    }));
+    const density = lowPower() ? 26000 : 16000;
+    const cap = lowPower() ? 48 : 110;
+    const count = Math.max(18, Math.min(cap, Math.floor((width * height) / density)));
+    stars = Array.from({ length: count }, () => {
+      const hue = Math.random() > 0.62 ? 280 : 265;
+      const alpha = Math.random() * 0.5 + 0.12;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.5 + 0.3,
+        speed: Math.random() * 0.18 + 0.04,
+        drift: (Math.random() - 0.5) * 0.08,
+        color: `hsla(${hue}, 90%, 78%, ${alpha.toFixed(3)})`
+      };
+    });
   }
 
-  function frame() {
+  function paintStars(advance) {
     ctx.clearRect(0, 0, width, height);
-
-    stars.forEach((star) => {
-      star.y -= star.speed;
-      star.x += star.drift;
-
-      if (star.y < -4) { star.y = height + 4; star.x = Math.random() * width; }
-      if (star.x < -4) star.x = width + 4;
-      if (star.x > width + 4) star.x = -4;
-
+    for (const star of stars) {
+      if (advance) {
+        star.y -= star.speed * 2;
+        star.x += star.drift * 2;
+        if (star.y < -4) { star.y = height + 4; star.x = Math.random() * width; }
+        if (star.x < -4) star.x = width + 4;
+        if (star.x > width + 4) star.x = -4;
+      }
+      ctx.fillStyle = star.color;
       ctx.beginPath();
       ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${star.hue}, 90%, 78%, ${star.alpha})`;
       ctx.fill();
-    });
+    }
+  }
 
+  function drawStatic() {
+    paintStars(false);
+  }
+
+  function frame(ts) {
+    if (!paused && !document.hidden && ts - lastPaint >= frameInterval) {
+      lastPaint = ts;
+      paintStars(true);
+    }
     requestAnimationFrame(frame);
   }
 
-  window.addEventListener("resize", resize);
-  resize();
+  window.addEventListener("resize", resize, { passive: true });
 
+  // Pause muna ang particles habang nag-i-scroll para smooth ang scroll.
+  window.addEventListener("scroll", () => {
+    paused = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { paused = false; scrollTimer = 0; }, 140);
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    paused = document.hidden;
+    if (!document.hidden) lastPaint = 0;
+  });
+
+  resize();
   if (!prefersReduced) requestAnimationFrame(frame);
 })();
 
