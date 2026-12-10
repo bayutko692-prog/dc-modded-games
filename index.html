@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0612">
+  <title>DC Modded Games &amp; Apps — Premium Modded APKs</title>
+  <meta name="description" content="Download premium modded games and apps — invisible, speedhack, unlimited ammo, no ban, and more. DVC Edition quality. Free downloads, secure storage.">
+  <meta property="og:title" content="DC Modded Games &amp; Apps">
+  <meta property="og:description" content="Premium modded APKs — invisible, speedhack, unlimited ammo, no ban. Free downloads.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230a0612' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='url(%23g)' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="scene" aria-hidden="true">
+    <div class="grid-floor"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="DC Modded Games and Apps home">
+      <span class="brand-mark">DC</span>
+      <span class="brand-text">MODDED <em>GAMES &amp; APPS</em></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#catalog">Catalog</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-deco" id="heroDeco" aria-hidden="true">
+        <div class="cube" data-depth="30">
+          <div class="cube-face face-front"></div>
+          <div class="cube-face face-back"></div>
+          <div class="cube-face face-right"></div>
+          <div class="cube-face face-left"></div>
+          <div class="cube-face face-top"></div>
+          <div class="cube-face face-bottom"></div>
+        </div>
+        <div class="ring ring-1" data-depth="18"></div>
+        <div class="ring ring-2" data-depth="-22"></div>
+      </div>
+
+      <p class="hero-kicker"><span class="dot"></span> DVC EDITION &middot; PREMIUM MODS</p>
+      <h1 class="hero-title">
+        <span class="line line-1">DC MODDED</span>
+        <span class="line line-2">GAMES &amp; APPS</span>
+      </h1>
+      <p class="hero-sub">Invisible. SpeedHack. Unlimited Ammo. No Ban.<br>Every mod you need &mdash; signed, tested, and free.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#catalog">Browse Catalog</a>
+        <a class="btn btn-ghost" href="#about">How It Works</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong id="stat-count">0</strong>
+          <span>Modded Titles</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Free Downloads</span>
+        </div>
+        <div class="stat">
+          <strong>HF</strong>
+          <span>Secure Storage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATALOG ============ -->
+    <section class="catalog" id="catalog">
+      <header class="catalog-head">
+        <h2>THE <span class="gradient-text">VAULT</span></h2>
+        <p>Premium modded builds &mdash; updated regularly. Tap any card for full details.</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search games &amp; apps..." autocomplete="off" aria-label="Search catalog">
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter catalog">
+          <button class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" data-filter="game" role="tab" aria-selected="false">Games</button>
+          <button class="tab" data-filter="app" role="tab" aria-selected="false">Apps</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <div class="skeleton-grid" id="loading" aria-hidden="true">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon">&#128269;</div>
+        <h3>No results found</h3>
+        <p>Try a different keyword or filter.</p>
+      </div>
+
+      <div class="empty" id="error" hidden>
+        <div class="empty-icon">&#9888;&#65039;</div>
+        <h3>Could not load catalog</h3>
+        <p>Check your connection and try again.</p>
+        <button class="btn btn-primary btn-sm" id="retry">Retry</button>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <h2>HOW IT <span class="gradient-text">WORKS</span></h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <span class="about-num">01</span>
+          <h3>Browse the Vault</h3>
+          <p>Explore our curated collection of modded games and apps. Every title comes with a full description and its unlocked features.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-num">02</span>
+          <h3>Tap Download</h3>
+          <p>Downloads are served directly from secure cloud storage at full speed. No ads, no pop-ups, no waiting rooms.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-num">03</span>
+          <h3>Install &amp; Play</h3>
+          <p>Enable "Install from unknown sources" on your Android device, open the APK, and you're in. Signed builds, ready to run.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark small">DC</span>
+      <div>
+        <strong>DC Modded Games &amp; Apps</strong>
+        <p>DVC Edition &middot; Premium modded APKs</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span id="last-updated"></span>
+      <span>Powered by Hugging Face Storage</span>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="Close details">&times;</button>
+      <div class="modal-media">
+        <span class="cat-badge" id="modal-badge">GAME</span>
+        <div class="modal-icon" id="modal-icon"></div>
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="tags" id="modal-tags"></div>
+        <div class="modal-meta" id="modal-meta"></div>
+        <a class="btn btn-primary modal-download" id="modal-download" href="#" rel="noopener">Download APK</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
