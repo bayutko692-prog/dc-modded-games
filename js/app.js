@@ -52,9 +52,13 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function fileUrl(path) {
+function assetUrl(path) {
   const encoded = String(path).split("/").map(encodeURIComponent).join("/");
-  return `${FILE_BASE}${encoded}?download=true`;
+  return `${FILE_BASE}${encoded}`;
+}
+
+function fileUrl(path) {
+  return `${assetUrl(path)}?download=true`;
 }
 
 function formatDate(value) {
@@ -120,7 +124,10 @@ function filteredItems() {
 
 function cardTemplate(item, index) {
   const category = item.category === "app" ? "app" : "game";
-  const icon = ICONS[category] || ICONS.game;
+  const fallbackIcon = ICONS[category] || ICONS.game;
+  const icon = item.icon
+    ? `<img class="app-icon-img" src="${escapeHtml(assetUrl(item.icon))}" alt="${escapeHtml(item.name)} icon" loading="lazy">`
+    : fallbackIcon;
   const features = (item.features || []).slice(0, 5);
   const tags = features.map((f) => `<span class="tag">${escapeHtml(f)}</span>`).join("");
   const download = fileUrl(item.file);
@@ -130,7 +137,7 @@ function cardTemplate(item, index) {
       <div class="card-inner">
         <div class="card-media">
           <span class="cat-badge ${category}">${categoryLabel(category)}</span>
-          <div class="media-icon">${icon}</div>
+          <div class="media-icon ${item.icon ? "has-img" : ""}">${icon}</div>
         </div>
         <div class="card-body">
           <h3 class="card-title">${escapeHtml(item.name)}</h3>
@@ -252,10 +259,14 @@ if (heroDeco && finePointer.matches) {
 
 function openModal(item) {
   const category = item.category === "app" ? "app" : "game";
-  const icon = ICONS[category] || ICONS.game;
+  const fallbackIcon = ICONS[category] || ICONS.game;
+  const icon = item.icon
+    ? `<img class="app-icon-img" src="${escapeHtml(assetUrl(item.icon))}" alt="${escapeHtml(item.name)} icon">`
+    : fallbackIcon;
 
   document.getElementById("modal-badge").textContent = categoryLabel(category);
   document.getElementById("modal-badge").className = `cat-badge ${category}`;
+  document.getElementById("modal-icon").classList.toggle("has-img", Boolean(item.icon));
   document.getElementById("modal-icon").innerHTML = icon;
   document.getElementById("modal-title").textContent = item.name;
   document.getElementById("modal-desc").textContent = item.description;
