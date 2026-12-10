@@ -703,6 +703,8 @@ body {
   gap: clamp(22px, 2.8vw, 36px);
 }
 
+.skeleton-grid[hidden] { display: none !important; }
+
 @media (max-width: 1280px) {
   .skeleton-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

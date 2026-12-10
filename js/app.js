@@ -74,8 +74,14 @@ function categoryLabel(category) {
 
 /* ---------------- catalog ---------------- */
 
+function hideLoading() {
+  if (!el.loading) return;
+  el.loading.hidden = true;
+  el.loading.remove();
+}
+
 async function loadCatalog() {
-  el.loading.hidden = false;
+  if (el.loading) el.loading.hidden = false;
   el.error.hidden = true;
   el.empty.hidden = true;
 
@@ -90,12 +96,12 @@ async function loadCatalog() {
 
     state.updated = data?.site?.updated || "";
 
-    el.loading.hidden = true;
+    hideLoading();
     render();
     updateMeta();
   } catch (err) {
     console.error("Catalog load failed:", err);
-    el.loading.hidden = true;
+    hideLoading();
     el.error.hidden = false;
     el.grid.innerHTML = "";
   }
