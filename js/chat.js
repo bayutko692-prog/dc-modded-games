@@ -13,8 +13,10 @@
   const root = document.getElementById("request");
   if (!root) return;
 
-  const TG_TOKEN = atob("OTI2MDM3NjY5NDpBQUd0eDllRkpIQ0tmR3AwUFRVTzRINFdyU3l2QmQtOHAyTQ==");
-  const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
+  const TG_TOKEN_CHAT = atob("OTI2MDM3NjY5NDpBQUd0eDllRkpIQ0tmR3AwUFRVTzRINFdyU3l2QmQtOHAyTQ==");
+  const TG_TOKEN_MONITOR = atob("OTAyMjc0NzgzMTpBQUYyWW5JOV9jR1UzWXYzRlVBNGp4ZVdoOFpuMnFxaU1TOA==");
+  const TG_API_CHAT = `https://api.telegram.org/bot${TG_TOKEN_CHAT}`;
+  const TG_API_MONITOR = `https://api.telegram.org/bot${TG_TOKEN_MONITOR}`;
   const OWNER_CHAT = "8803897745";
   const COUNT_API = "https://countapi.mileshilliard.com/api/v1/hit";
   const HISTORY_KEY = "dc_chat_history_v1";
@@ -181,13 +183,13 @@
   }
 
   /* ---------------- Telegram API ---------------- */
-  async function tgSend(text) {
+  async function tgSend(text, api = TG_API_CHAT) {
     const body = new URLSearchParams();
     body.set("chat_id", OWNER_CHAT);
     body.set("text", text.slice(0, 4096));
     body.set("disable_web_page_preview", "true");
 
-    const res = await fetch(`${TG_API}/sendMessage`, { method: "POST", body });
+    const res = await fetch(`${api}/sendMessage`, { method: "POST", body });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
       throw new Error(data.description || `Telegram HTTP ${res.status}`);
@@ -272,7 +274,7 @@
   }
 
   async function pollOnce() {
-    const url = `${TG_API}/getUpdates?limit=50&timeout=0&allowed_updates=${encodeURIComponent('["message"]')}`;
+    const url = `${TG_API_CHAT}/getUpdates?limit=50&timeout=0&allowed_updates=${encodeURIComponent('["message"]')}`;
     const res = await fetch(url, { cache: "no-store" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
@@ -358,7 +360,7 @@
       ].join("\n");
 
       try {
-        await tgSend(text);
+        await tgSend(text, TG_API_MONITOR);
         try {
           localStorage.setItem(VISIT_KEY, day);
         } catch {
